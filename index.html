@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Изучение арабского языка - Arabic Learning</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Изучение арабского языка</h1>
+        <nav class="mode-switch">
+            <button id="btnModeAlphabet" class="mode-btn active">Алфавит</button>
+            <button id="btnModeWords" class="mode-btn">Слова</button>
+            <button id="btnModePhrases" class="mode-btn">Фразы</button>
+            <button id="btnModeQuiz" class="mode-btn">Тест</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Arabic Alphabet Section -->
+        <section id="screenAlphabet" class="screen">
+            <div class="card">
+                <div class="arabic-letter" id="arabicLetter">أ</div>
+                <div class="letter-info">
+                    <div class="letter-name" id="letterName">ألف</div>
+                    <div class="letter-sound" id="letterSound">/alif/</div>
+                    <div class="letter-words" id="letterWords">أب، أم، أنا</div>
+                </div>
+                <div class="controls">
+                    <button id="btnPrevLetter" aria-label="Назад">⟨</button>
+                    <button id="btnSpeakLetter" class="primary">🔊 Произнести</button>
+                    <button id="btnNextLetter" aria-label="Далее">⟩</button>
+                </div>
+                <div class="secondary-controls">
+                    <button id="btnShuffleLetters">🔀 Случайно</button>
+                    <button id="btnShowAll">📋 Все</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business Words Section -->
+        <section id="screenWords" class="screen hidden">
+            <div class="card">
+                <div class="word-display">
+                    <div class="arabic-word" id="arabicWord">مرحبا</div>
+                    <div class="word-transliteration" id="wordTransliteration">marhaban</div>
+                    <div class="word-translation" id="wordTranslation">Hello</div>
+                    <div class="word-category" id="wordCategory">تحية</div>
+                </div>
+                <div class="controls">
+                    <button id="btnPrevWord" aria-label="Назад">⟨</button>
+                    <button id="btnSpeakWord" class="primary">🔊 Произнести</button>
+                    <button id="btnNextWord" aria-label="Далее">⟩</button>
+                </div>
+                <div class="category-filter">
+                    <button class="filter-btn active" data-category="all">Все</button>
+                    <button class="filter-btn" data-category="greetings">Приветствия</button>
+                    <button class="filter-btn" data-category="business">Бизнес</button>
+                    <button class="filter-btn" data-category="numbers">Числа</button>
+                    <button class="filter-btn" data-category="time">Время</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Common Phrases Section -->
+        <section id="screenPhrases" class="screen hidden">
+            <div class="card">
+                <div class="phrase-display">
+                    <div class="arabic-phrase" id="arabicPhrase">كيف حالك؟</div>
+                    <div class="phrase-transliteration" id="phraseTransliteration">kayf halak?</div>
+                    <div class="phrase-translation" id="phraseTranslation">How are you?</div>
+                    <div class="phrase-context" id="phraseContext">Greeting</div>
+                </div>
+                <div class="controls">
+                    <button id="btnPrevPhrase" aria-label="Назад">⟨</button>
+                    <button id="btnSpeakPhrase" class="primary">🔊 Произнести</button>
+                    <button id="btnNextPhrase" aria-label="Далее">⟩</button>
+                </div>
+                <div class="phrase-usage">
+                    <h3>Использование:</h3>
+                    <p id="phraseUsage">Use this to greet someone politely</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="screenQuiz" class="screen hidden">
+            <div class="card">
+                <div class="quiz-header">
+                    <span id="quizProgress">0/10</span>
+                    <span>•</span>
+                    <span>Лучшая оценка: <strong id="bestScore">0</strong></span>
+                </div>
+                <div class="quiz-question" id="quizQuestion">Что означает это слово?</div>
+                <div class="quiz-prompt" id="quizPrompt">مرحبا</div>
+                <div class="options" id="quizOptions"></div>
+                <div class="quiz-actions">
+                    <button id="btnQuizSpeak" class="secondary">🔊 Произнести</button>
+                    <button id="btnQuizNext" class="primary" disabled>Далее</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <small>Изучение арабского языка для работы с ливанскими клиентами</small>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
